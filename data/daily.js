@@ -7,5 +7,14 @@ window.DAILY_QUOTES = {
     "source": "成长寄语",
     "curated": true,
     "index": 0
+  },
+  "2026-12-16": {
+    "id": 2,
+    "theme": "自律",
+    "tone": "温暖坚定",
+    "text": "能让你变好的事，一开始往往不舒服。正是那份不舒服，说明你正在长。",
+    "source": "成长寄语",
+    "curated": true,
+    "index": 1
   }
 };
