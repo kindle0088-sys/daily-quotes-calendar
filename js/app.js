@@ -18,7 +18,6 @@
     monthTitle: document.getElementById('monthTitle'),
     todayLabel: document.getElementById('todayLabel'),
     themeTag: document.getElementById('themeTag'),
-    toneTag: document.getElementById('toneTag'),
     quoteDate: document.getElementById('quoteDate'),
     quoteText: document.getElementById('quoteText'),
     quoteSource: document.getElementById('quoteSource')
@@ -32,15 +31,15 @@
     return Math.floor(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000);
   }
 
-  // 稳定伪随机：同一天永远得到同一条语录；优先使用人工精选的每日语录。
+  // 一年不重复：索引 = (当天 - 基准日) mod 库容量（400+ > 366）。
+  // 优先使用当天已生成的记录；否则按索引确定性地从库中取，保证兜底也不重复。
+  var TOTAL = POOL.length;
+  var BASE = dayNumber(LIB.meta.baseDate || '2026-12-15');
   function quoteFor(dateKey) {
     if (DAILY[dateKey]) return DAILY[dateKey];
-    if (!POOL.length) return null;
-    var n = dayNumber(dateKey);
-    var theme = THEMES[((n % THEMES.length) + THEMES.length) % THEMES.length];
-    var inTheme = POOL.filter(function (q) { return q.theme === theme; });
-    var list = inTheme.length ? inTheme : POOL;
-    return list[((n % list.length) + list.length) % list.length];
+    if (!TOTAL) return null;
+    var index = ((dayNumber(dateKey) - BASE) % TOTAL + TOTAL) % TOTAL;
+    return POOL[index];
   }
 
   function fullDateLabel(dateKey) {
@@ -109,7 +108,6 @@
       return;
     }
     el.themeTag.textContent = q.theme || '成长';
-    el.toneTag.textContent = q.tone || '温暖鼓励';
     el.quoteDate.textContent = selectedKey === todayKey
       ? '今天 · ' + fullDateLabel(selectedKey)
       : fullDateLabel(selectedKey);

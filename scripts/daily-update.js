@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// 每日语录更新：按"主题每日轮换 × 语气周期轮换"从已核实语录库选取一条，
-// 写入 data/daily.json 并重新生成前端数据文件。可重复运行（幂等）。
+// 每日语录更新（一年不重复版）
+// 索引 = (当天 - 基准日) mod 400。400 > 366，故任意连续一年内索引绝不重复。
+// 可重复运行（幂等）：当天已有记录则跳过。
 const fs = require('fs');
 const path = require('path');
 
@@ -17,9 +18,9 @@ function dayNumber(str) {
 
 const library = readJSON('quotes.json');
 const daily = readJSON('daily.json');
-const themes = library.meta.themes;
-const tones = library.meta.tones;
 const pool = library.quotes;
+const total = pool.length; // 400+
+const baseDay = dayNumber(library.meta.baseDate);
 
 const todayKey = keyOf(new Date());
 if (daily[todayKey]) {
@@ -28,37 +29,23 @@ if (daily[todayKey]) {
   process.exit(0);
 }
 
-const n = dayNumber(todayKey);
-const theme = themes[((n % themes.length) + themes.length) % themes.length];
-const tone = tones[((Math.floor(n / themes.length) % tones.length) + tones.length) % tones.length];
+const index = ((dayNumber(todayKey) - baseDay) % total + total) % total;
+const chosen = pool[index];
 
-// 最近 14 天用过的 id，尽量避开
-const recent = new Set();
-for (let i = 1; i <= 14; i++) {
-  const k = keyOf(new Date(Date.now() - i * 86400000));
-  if (daily[k]) recent.add(daily[k].id);
-}
-
-let candidates = pool.filter(q => q.theme === theme && q.tone === tone && !recent.has(q.id));
-if (!candidates.length) candidates = pool.filter(q => q.theme === theme && !recent.has(q.id));
-if (!candidates.length) candidates = pool.filter(q => !recent.has(q.id));
-if (!candidates.length) candidates = pool.slice();
-
-const chosen = candidates[((n % candidates.length) + candidates.length) % candidates.length];
 daily[todayKey] = {
   id: chosen.id,
   theme: chosen.theme,
   tone: chosen.tone,
   text: chosen.text,
   source: chosen.source,
-  curated: true
+  curated: true,
+  index: index
 };
 
 fs.writeFileSync(path.join(dataDir, 'daily.json'), JSON.stringify(daily, null, 2) + '\n');
 fs.writeFileSync(path.join(dataDir, 'quotes.js'), 'window.QUOTE_LIBRARY = ' + JSON.stringify(library, null, 2) + ';\n');
 fs.writeFileSync(path.join(dataDir, 'daily.js'), 'window.DAILY_QUOTES = ' + JSON.stringify(daily, null, 2) + ';\n');
 
-console.log('[daily] ' + todayKey + ' 今日语录已生成：');
-console.log('  主题：' + chosen.theme + ' | 语气：' + chosen.tone);
+console.log('[daily] ' + todayKey + ' 今日语录已生成（库内序号 ' + (index + 1) + '/' + total + '）：');
 console.log('  ' + chosen.text);
 console.log('  —— ' + chosen.source);
