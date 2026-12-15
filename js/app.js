@@ -31,7 +31,7 @@
     return Math.floor(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000);
   }
 
-  // 一年不重复：索引 = (当天 - 基准日) mod 库容量（400+ > 366）。
+  // 一年不重复：索引 = (当天 - 基准日) mod 库容量（> 366）。
   // 优先使用当天已生成的记录；否则按索引确定性地从库中取，保证兜底也不重复。
   var TOTAL = POOL.length;
   var BASE = dayNumber(LIB.meta.baseDate || '2026-12-15');

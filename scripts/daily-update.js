@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 每日语录更新（一年不重复版）
-// 索引 = (当天 - 基准日) mod 400。400 > 366，故任意连续一年内索引绝不重复。
+// 索引 = (当天 - 基准日) mod 库容量。库容量 > 366，故任意连续一年内索引绝不重复。
 // 可重复运行（幂等）：当天已有记录则跳过。
 const fs = require('fs');
 const path = require('path');
@@ -19,7 +19,7 @@ function dayNumber(str) {
 const library = readJSON('quotes.json');
 const daily = readJSON('daily.json');
 const pool = library.quotes;
-const total = pool.length; // 400+
+const total = pool.length; // 库容量，> 366（当前 413）
 const baseDay = dayNumber(library.meta.baseDate);
 
 const todayKey = keyOf(new Date());
