@@ -33,10 +33,28 @@ if (quotes.length < 400) {
   process.exit(1);
 }
 
+// 确定性交错混排：让权威金句、成长寄语、经典名句、网络点缀均匀分布，
+// 避免连续多日都是同一种风格。用固定种子的伪随机洗牌，保证每次生成结果一致。
+function shuffled(arr, seed) {
+  let s = seed >>> 0;
+  const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+const mixed = shuffled(quotes, 20261215);
+mixed.forEach((q, i) => { q.id = i + 1; });
+quotes.length = 0;
+Array.prototype.push.apply(quotes, mixed);
+console.log('[gen] 已按固定种子交错混排，风格均匀分布');
+
 const out = {
   meta: {
     title: '每日正能量语录库',
-    description: '为初中生精选的正能量语录，均标注出处。一年（366 天）内不重复：按日期索引顺序取用，400 条一轮回。',
+    description: '为初中生精选的正能量语录，均标注出处。权威金句与成长寄语交错混排，一天一条；一年（366 天）内不重复。',
     total: quotes.length,
     baseDate: '2026-12-15',
     themes: ['勤学', '惜时', '自律', '坚韧', '善良'],
