@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="每日一句正能量语录，陪伴初中生好好学习、天天向上，学会管理时间，远离手机沉迷。">
+  <title>每日一句 · 向阳生长</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="sun"></span>
+        </div>
+        <div class="brand-text">
+          <h1>每日一句<span class="dot">·</span>向阳生长</h1>
+          <p>陪伴每一个认真生活的少年</p>
+        </div>
+      </div>
+      <div class="topbar-date" id="todayLabel"></div>
+    </header>
+
+    <main class="layout">
+      <section class="card calendar-card" aria-label="日历">
+        <div class="calendar-head">
+          <button class="nav-btn" id="prevMonth" type="button" aria-label="上个月">‹</button>
+          <h2 id="monthTitle">2026年12月</h2>
+          <button class="nav-btn" id="nextMonth" type="button" aria-label="下个月">›</button>
+        </div>
+        <div class="weekdays" aria-hidden="true">
+          <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+        </div>
+        <div class="calendar-grid" id="calendarGrid" role="grid"></div>
+        <div class="calendar-foot">
+          <span class="legend"><i class="legend-dot today"></i>今天</span>
+          <span class="legend"><i class="legend-dot quote"></i>有语录</span>
+          <button class="today-btn" id="backToday" type="button">回到今天</button>
+        </div>
+      </section>
+
+      <section class="card quote-card" id="quoteCard" aria-label="今日语录">
+        <div class="quote-topline">
+          <span class="tag theme-tag" id="themeTag">勤学</span>
+          <span class="tag tone-tag" id="toneTag">温暖鼓励</span>
+          <span class="quote-date" id="quoteDate"></span>
+        </div>
+        <div class="quote-body">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <p class="quote-text" id="quoteText"></p>
+        </div>
+        <div class="quote-source" id="quoteSource"></div>
+        <div class="quote-footer">
+          <span class="encourage">好好学习 · 天天向上</span>
+          <span class="badi">— 巴迪寄语</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <p>语录均标注出处，部分为巴迪原创寄语。愿你在日复一日的坚持里，长成自己喜欢的模样。</p>
+      <p class="foot-sub">学会管理时间，做自己生活的小主人 · 每天清晨 3 点自动更新</p>
+    </footer>
+  </div>
+
+  <script src="data/quotes.js"></script>
+  <script src="data/daily.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
