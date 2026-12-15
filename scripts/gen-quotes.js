@@ -45,8 +45,8 @@ function shuffled(arr, seed) {
   }
   return a;
 }
-// 种子 20263199：经检验库首落在入心成长寄语，且前十余天权威/寄语/经典交错均匀。
-const mixed = shuffled(quotes, 20263199);
+// 种子 20261861：经检验库首落在入心成长寄语（说"不"的底气），前十余天权威/寄语/经典交错均匀。
+const mixed = shuffled(quotes, 20261861);
 mixed.forEach((q, i) => { q.id = i + 1; });
 quotes.length = 0;
 Array.prototype.push.apply(quotes, mixed);
