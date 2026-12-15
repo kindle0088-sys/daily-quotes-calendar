@@ -28,12 +28,12 @@ for (const file of files) {
   }
 }
 
-// ===== 配比控制：成长寄语 80%，其它（名人名言/诗句/权威金句等）20% =====
-const GROWTH_RATIO = 0.8;
+// ===== 配比控制：成长寄语 85%，其它（名人名言/诗句/权威金句等）15% =====
+const GROWTH_RATIO = 0.85;
 const growth = quotes.filter(q => q.source === '成长寄语');
 const others = quotes.filter(q => q.source !== '成长寄语');
 
-// 其它 20% 内部再均衡：权威媒体、名人名言、古籍诗词各占约 1/3，网络流行语少量点缀。
+// 其它 15% 内部再均衡：权威媒体、名人名言、古籍诗词各占约 1/3，网络流行语少量点缀。
 function category(q) {
   const s = q.source;
   if (/习近平|人民日报|新华社|人民网/.test(s)) return 'official';
@@ -75,8 +75,8 @@ const growthCount = selected.filter(q => q.source === '成长寄语').length;
 console.log('[gen] 配比: 成长寄语 ' + growthCount + ' (' + (growthCount / selected.length * 100).toFixed(1) + '%) / 其它 ' + (selected.length - growthCount));
 
 // 确定性交错混排：让成长寄语与名言诗句交错，避免连续多日都是同一类。
-// 种子 20261861：库首落在入心成长寄语，前十余天交错均匀。
-const mixed = shuffled(selected, 20261861);
+// 种子 20261265：85% 配比下库首落在入心成长寄语，前十余天其它类型穿插最均匀。
+const mixed = shuffled(selected, 20261265);
 mixed.forEach((q, i) => { q.id = i + 1; });
 quotes.length = 0;
 Array.prototype.push.apply(quotes, mixed);
