@@ -3,53 +3,97 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="每日一句正能量语录，陪伴初中生好好学习、天天向上，学会管理时间，远离手机沉迷。">
   <title>每日一句 · 向阳生长</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <!-- 页面手绘涂鸦装饰 -->
+  <div class="page-deco" aria-hidden="true">
+    <svg class="deco deco-star-a" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 5 L28.6 18 L42 18 L31.5 26.5 L35.5 39.5 L24 31.5 L12.5 39.5 L16.5 26.5 L6 18 L19.4 18 Z"/>
+    </svg>
+    <svg class="deco deco-plane" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 30 L56 8 L40 56 L32 38 Z"/>
+      <path d="M32 38 L56 8"/>
+    </svg>
+    <svg class="deco deco-star-b" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 3 L19 12 L28 12 L21 18 L24 27 L16 21 L8 27 L11 18 L4 12 L13 12 Z"/>
+    </svg>
+    <svg class="deco deco-sparkle" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 3 C17 11 21 15 29 16 C21 17 17 21 16 29 C15 21 11 17 3 16 C11 15 15 11 16 3 Z"/>
+    </svg>
+  </div>
+
   <div class="page">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
+        <div class="brand-mark">
           <span class="sun"></span>
         </div>
         <div class="brand-text">
-          <h1>每日一句<span class="dot">·</span>向阳生长</h1>
-          <p>陪伴每一个认真生活的少年</p>
+          <h1>每日一句 <span class="dot">·</span> 向阳生长</h1>
+          <p>写给初中生的每日成长寄语</p>
         </div>
       </div>
       <div class="topbar-date" id="todayLabel"></div>
     </header>
 
     <main class="layout">
-      <section class="card calendar-card" aria-label="日历">
+      <section class="card calendar-card" aria-label="语录日历">
+        <div class="paper-tape tape-calendar" aria-hidden="true"></div>
+        <div class="binder-holes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <div class="calendar-head">
-          <button class="nav-btn" id="prevMonth" type="button" aria-label="上个月">‹</button>
-          <h2 id="monthTitle">2026年12月</h2>
-          <button class="nav-btn" id="nextMonth" type="button" aria-label="下个月">›</button>
+          <button class="nav-btn" id="prevMonth" aria-label="上个月">‹</button>
+          <h2 id="monthTitle"></h2>
+          <button class="nav-btn" id="nextMonth" aria-label="下个月">›</button>
         </div>
-        <div class="weekdays" aria-hidden="true">
+        <div class="weekdays">
           <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
         </div>
         <div class="calendar-grid" id="calendarGrid" role="grid"></div>
         <div class="calendar-foot">
           <span class="legend"><i class="legend-dot today"></i>今天</span>
-          <span class="legend"><i class="legend-dot quote"></i>有语录</span>
-          <button class="today-btn" id="backToday" type="button">回到今天</button>
+          <span class="legend"><i class="legend-dot past"></i>已解锁</span>
+          <span class="legend"><i class="legend-dot future"></i>待揭晓</span>
+          <button class="today-btn" id="backToday">回到今天</button>
         </div>
+        <svg class="card-doodle doodle-pencil" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 50 L18 40 L46 12 L52 18 L24 46 Z"/>
+          <path d="M14 50 L18 40 L24 46 Z" fill="currentColor"/>
+          <path d="M44 14 L50 20"/>
+        </svg>
       </section>
 
-      <section class="card quote-card" id="quoteCard" aria-label="今日语录">
-        <div class="quote-topline">
-          <span class="tag theme-tag" id="themeTag">勤学</span>
-          <span class="quote-date" id="quoteDate"></span>
+      <section class="card quote-card" id="quoteCard" aria-label="每日语录">
+        <div class="paper-tape tape-quote" aria-hidden="true"></div>
+        <svg class="card-doodle doodle-sun" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="32" cy="32" r="11"/>
+          <path d="M32 7 v7 M32 50 v7 M7 32 h7 M50 32 h7 M14.3 14.3 l5 5 M44.7 44.7 l5 5 M49.7 14.3 l-5 5 M19.3 44.7 l-5 5"/>
+        </svg>
+
+        <div class="quote-content" id="quoteContent">
+          <div class="quote-topline">
+            <span class="tag theme-tag" id="themeTag">勤学</span>
+            <span class="quote-date" id="quoteDate"></span>
+          </div>
+          <div class="quote-body">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <p class="quote-text" id="quoteText"></p>
+          </div>
+          <div class="quote-source" id="quoteSource"></div>
         </div>
-        <div class="quote-body">
-          <span class="quote-mark" aria-hidden="true">“</span>
-          <p class="quote-text" id="quoteText"></p>
+
+        <div class="locked-panel" id="lockedPanel" hidden>
+          <svg class="locked-envelope" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="8" y="16" width="48" height="34" rx="4"/>
+            <path d="M8 20 L32 38 L56 20"/>
+            <circle cx="32" cy="37" r="4" fill="currentColor" stroke="none"/>
+          </svg>
+          <span class="tag locked-tag">待揭晓</span>
+          <p class="locked-title">明天的惊喜，先替你收好</p>
+          <p class="locked-desc">等到了那天清晨，它自己会来敲门。<br>今天，先把眼前的事做好。</p>
+          <div class="locked-date" id="lockedDate"></div>
         </div>
-        <div class="quote-source" id="quoteSource"></div>
       </section>
     </main>
 
