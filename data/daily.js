@@ -16,5 +16,14 @@ window.DAILY_QUOTES = {
     "source": "成长寄语",
     "curated": true,
     "index": 1
+  },
+  "2026-12-17": {
+    "id": 3,
+    "theme": "坚韧",
+    "tone": "清醒有力",
+    "text": "跌倒不可怕，可怕的是躺久了就习惯了。你只要还肯动一下，就还有翻身的机会。",
+    "source": "成长寄语",
+    "curated": true,
+    "index": 2
   }
 };
