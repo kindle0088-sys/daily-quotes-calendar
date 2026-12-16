@@ -175,14 +175,10 @@ body {
 }
 .day.today .day-dot { background: var(--accent); }
 
-/* 未来日期：待揭晓，弱化 + 斜纹 + 小问号 */
+/* 未来日期：待揭晓，弱化 + 斜纹（不放问号，保持干净） */
 .day.future {
   color: #c7bcab; cursor: default;
   background-image: repeating-linear-gradient(45deg, rgba(138,125,107,0.04) 0 4px, transparent 4px 8px);
-}
-.day.future::after {
-  content: "?"; position: absolute; top: 4px; right: 6px;
-  font-size: 10px; color: #c7bcab; opacity: 0.75;
 }
 .day.future.selected { background: var(--gold-soft); color: var(--gold); font-weight: 700; }
 
@@ -236,7 +232,9 @@ body {
 }
 .quote-text {
   position: relative;
-  font-size: 24px; line-height: 1.85; font-weight: 600; letter-spacing: 0.5px;
+  /* 手写体：霞鹜文楷 → 系统楷体兜底（CDN 不可用时自动回退） */
+  font-family: "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", "楷体", "STXingkai", "华文行楷", cursive, sans-serif;
+  font-size: 32px; line-height: 1.72; font-weight: 400; letter-spacing: 1px;
 }
 .quote-source {
   margin-top: 26px; padding-top: 18px; border-top: 1px dashed var(--line);
@@ -273,7 +271,7 @@ body {
   .page { padding: 24px 16px; }
   .layout { grid-template-columns: 1fr; }
   .brand-text h1 { font-size: 21px; }
-  .quote-text { font-size: 20px; }
+  .quote-text { font-size: 26px; }
   .card { padding: 28px 20px 22px; }
   .page-deco .deco-plane { display: none; }
   .card-doodle { opacity: 0.22; }
@@ -285,6 +283,7 @@ body {
   .today-btn { margin-left: 0; }
   .deco-star-a, .deco-star-b { display: none; }
   .deco-sparkle { opacity: 0.25; }
+  .quote-text { font-size: 23px; letter-spacing: 0.5px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
