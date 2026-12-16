@@ -37,11 +37,12 @@ body {
 
 /* 页面手绘涂鸦（小星星 / 纸飞机 / 闪光） */
 .page-deco { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
-.deco { position: absolute; opacity: 0.4; }
-.deco-star-a { width: 52px; color: var(--gold); top: 46px; left: 3%; transform: rotate(-16deg); }
-.deco-plane  { width: 70px; color: var(--blue); top: 38%; right: 2.5%; transform: rotate(-12deg); }
-.deco-star-b { width: 32px; color: var(--accent); bottom: 11%; left: 5%; transform: rotate(12deg); }
-.deco-sparkle{ width: 30px; color: var(--green); bottom: 5%; right: 6%; transform: rotate(8deg); }
+/* max-width 兜底：即使 SVG 内联尺寸失效也不被撑大 */
+.deco { position: absolute; opacity: 0.35; max-width: 70px; max-height: 70px; }
+.deco-star-a { width: 46px; height: 46px; color: var(--gold); top: 46px; left: 3%; transform: rotate(-16deg); }
+.deco-plane  { width: 60px; height: 60px; color: var(--blue); top: 38%; right: 2.5%; transform: rotate(-12deg); }
+.deco-star-b { width: 28px; height: 28px; color: var(--accent); bottom: 11%; left: 5%; transform: rotate(12deg); }
+.deco-sparkle{ width: 26px; height: 26px; color: var(--green); bottom: 5%; right: 6%; transform: rotate(8deg); }
 
 .page { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 40px 24px 32px; }
 
@@ -113,9 +114,9 @@ body {
 .tape-quote    { right: 48px; transform: rotate(4deg); background-color: rgba(224, 122, 63, 0.30); }
 
 /* 卡片手绘涂鸦 */
-.card-doodle { position: absolute; pointer-events: none; opacity: 0.38; z-index: 1; }
-.doodle-pencil { width: 42px; right: 16px; bottom: 44px; color: var(--blue); transform: rotate(-22deg); }
-.doodle-sun    { width: 48px; right: 20px; bottom: 16px; color: var(--gold); transform: rotate(8deg); }
+.card-doodle { position: absolute; pointer-events: none; opacity: 0.32; z-index: 1; max-width: 48px; max-height: 48px; }
+.doodle-pencil { width: 38px; height: 38px; right: 16px; bottom: 44px; color: var(--blue); transform: rotate(-22deg); }
+.doodle-sun    { width: 42px; height: 42px; right: 20px; bottom: 16px; color: var(--gold); transform: rotate(8deg); }
 
 /* calendar */
 .calendar-card {
@@ -249,7 +250,8 @@ body {
   flex: 1; text-align: center; padding: 24px 12px 30px;
 }
 .locked-envelope {
-  width: 74px; height: 74px; color: var(--gold); opacity: 0.8;
+  width: 74px; height: 74px; max-width: 74px; max-height: 74px;
+  color: var(--gold); opacity: 0.8;
   margin-bottom: 18px; transform: rotate(-6deg);
 }
 .locked-tag { color: var(--gold); background: var(--gold-soft); margin-bottom: 16px; }
@@ -274,11 +276,15 @@ body {
   .quote-text { font-size: 20px; }
   .card { padding: 28px 20px 22px; }
   .page-deco .deco-plane { display: none; }
+  .card-doodle { opacity: 0.22; }
+  .doodle-pencil { width: 32px; height: 32px; }
+  .doodle-sun { width: 36px; height: 36px; }
 }
 @media (max-width: 480px) {
   .calendar-foot { gap: 10px; }
   .today-btn { margin-left: 0; }
   .deco-star-a, .deco-star-b { display: none; }
+  .deco-sparkle { opacity: 0.25; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
