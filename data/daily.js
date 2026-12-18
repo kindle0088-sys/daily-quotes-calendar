@@ -34,5 +34,14 @@ window.DAILY_QUOTES = {
     "source": "成长寄语",
     "curated": true,
     "index": 3
+  },
+  "2026-12-19": {
+    "id": 5,
+    "theme": "善良",
+    "tone": "清醒有力",
+    "text": "讨好换不来尊重，只有真心才能。安心做你自己，对的人自然会留下来。",
+    "source": "成长寄语",
+    "curated": true,
+    "index": 4
   }
 };
