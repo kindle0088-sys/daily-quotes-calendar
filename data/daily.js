@@ -43,5 +43,14 @@ window.DAILY_QUOTES = {
     "source": "成长寄语",
     "curated": true,
     "index": 4
+  },
+  "2026-12-20": {
+    "id": 6,
+    "theme": "勤学",
+    "tone": "清醒有力",
+    "text": "你以为自己记不住，其实是没复习到火候。反复，是把知识刻进脑子里的唯一捷径。",
+    "source": "成长寄语",
+    "curated": true,
+    "index": 5
   }
 };
