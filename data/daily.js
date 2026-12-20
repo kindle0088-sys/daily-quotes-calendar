@@ -52,5 +52,14 @@ window.DAILY_QUOTES = {
     "source": "成长寄语",
     "curated": true,
     "index": 5
+  },
+  "2026-12-21": {
+    "id": 7,
+    "theme": "自律",
+    "tone": "温暖坚定",
+    "text": "你今天的坚持，也许没人看见，但它会长成你身上一种叫\"靠谱\"的气质。",
+    "source": "成长寄语",
+    "curated": true,
+    "index": 6
   }
 };
