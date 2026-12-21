@@ -61,5 +61,14 @@ window.DAILY_QUOTES = {
     "source": "成长寄语",
     "curated": true,
     "index": 6
+  },
+  "2026-12-22": {
+    "id": 8,
+    "theme": "勤学",
+    "tone": "温暖坚定",
+    "text": "每一页被你认真读过的书，都在为将来那个做选择的你，多攒一个选项。",
+    "source": "成长寄语",
+    "curated": true,
+    "index": 7
   }
 };
