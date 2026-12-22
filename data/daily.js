@@ -70,5 +70,14 @@ window.DAILY_QUOTES = {
     "source": "成长寄语",
     "curated": true,
     "index": 7
+  },
+  "2026-12-23": {
+    "id": 9,
+    "theme": "勤学",
+    "tone": "清醒有力",
+    "text": "不要等\"学完了\"再开始做题，也不要等\"全会了\"再去考试。边走边补，才是真进步。",
+    "source": "成长寄语",
+    "curated": true,
+    "index": 8
   }
 };
