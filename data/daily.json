@@ -79,5 +79,14 @@
     "source": "成长寄语",
     "curated": true,
     "index": 8
+  },
+  "2026-12-24": {
+    "id": 10,
+    "theme": "自律",
+    "tone": "简洁有力",
+    "text": "我从来不认为半小时是微不足道的很小一段时间。",
+    "source": "达尔文",
+    "curated": true,
+    "index": 9
   }
 }
