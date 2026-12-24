@@ -88,5 +88,14 @@ window.DAILY_QUOTES = {
     "source": "达尔文",
     "curated": true,
     "index": 9
+  },
+  "2026-12-25": {
+    "id": 11,
+    "theme": "自律",
+    "tone": "温暖坚定",
+    "text": "做自律的人，不是苦行，是把自己从低级快乐里解放出来，去尝更高级的甜。",
+    "source": "成长寄语",
+    "curated": true,
+    "index": 10
   }
 };
