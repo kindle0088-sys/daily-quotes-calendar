@@ -97,5 +97,14 @@ window.DAILY_QUOTES = {
     "source": "成长寄语",
     "curated": true,
     "index": 10
+  },
+  "2026-12-26": {
+    "id": 12,
+    "theme": "善良",
+    "tone": "简短扎心",
+    "text": "你记住别人的好，路会越走越宽；你揪着别人的错，路会越走越窄。自己选。",
+    "source": "成长寄语",
+    "curated": true,
+    "index": 11
   }
 };
