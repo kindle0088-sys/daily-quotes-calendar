@@ -106,5 +106,14 @@ window.DAILY_QUOTES = {
     "source": "成长寄语",
     "curated": true,
     "index": 11
+  },
+  "2026-12-27": {
+    "id": 13,
+    "theme": "勤学",
+    "tone": "清醒有力",
+    "text": "别人炫耀进度的时候，你只需管好自己的节奏。真正的差距，是一个人在没人看见时还在往前挪。",
+    "source": "成长寄语",
+    "curated": true,
+    "index": 12
   }
 };
