@@ -115,5 +115,14 @@ window.DAILY_QUOTES = {
     "source": "成长寄语",
     "curated": true,
     "index": 12
+  },
+  "2026-12-28": {
+    "id": 14,
+    "theme": "自律",
+    "tone": "温暖坚定",
+    "text": "你为自己定的每一个小规矩，都是在给未来说\"我靠得住\"。这份靠谱，比什么都值钱。",
+    "source": "成长寄语",
+    "curated": true,
+    "index": 13
   }
 };
