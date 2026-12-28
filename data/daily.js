@@ -124,5 +124,14 @@ window.DAILY_QUOTES = {
     "source": "成长寄语",
     "curated": true,
     "index": 13
+  },
+  "2026-12-29": {
+    "id": 15,
+    "theme": "自律",
+    "tone": "清醒有力",
+    "text": "每一次你想拿手机却忍住的瞬间，都是在给自己投票：我说了算，不是它说了算。",
+    "source": "成长寄语",
+    "curated": true,
+    "index": 14
   }
 };
