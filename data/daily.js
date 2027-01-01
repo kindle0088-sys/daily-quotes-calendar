@@ -160,5 +160,14 @@ window.DAILY_QUOTES = {
     "source": "成长寄语",
     "curated": true,
     "index": 17
+  },
+  "2027-01-02": {
+    "id": 19,
+    "theme": "坚韧",
+    "tone": "温暖坚定",
+    "text": "在没人喝彩的日子里，你依然在努力。这份默默的坚持，最值得尊敬。",
+    "source": "成长寄语",
+    "curated": true,
+    "index": 18
   }
 };
